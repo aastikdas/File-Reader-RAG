@@ -2,7 +2,7 @@ langchain==0.3.25
 langchain-community==0.3.24
 langchain-google-genai==2.1.4
 langchain-huggingface==0.1.2
-faiss-cpu==1.11.0
+faiss-cpu>=1.8.0
 sentence-transformers==4.1.0
 pypdf==5.5.0
 streamlit==1.45.1
