@@ -184,22 +184,6 @@ with st.sidebar:
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # ---- API Key input ----
-    st.markdown("### 🔑 Google Gemini API Key")
-    api_key_input = st.text_input(
-        "API Key",
-        value=os.getenv("GOOGLE_API_KEY", ""),
-        type="password",
-        placeholder="AIza...",
-        help="Get a free key at https://aistudio.google.com/app/apikey",
-        label_visibility="collapsed",
-    )
-    if api_key_input:
-        os.environ["GOOGLE_API_KEY"] = api_key_input.strip()
-
-    st.caption("🔒 Your key stays local — never sent to our servers.")
-    st.divider()
-
     # ---- PDF Upload ----
     st.markdown("### 📄 Upload PDF(s)")
     uploaded_files = st.file_uploader(
@@ -214,7 +198,7 @@ with st.sidebar:
     process_clicked = st.button(
         "⚡ Process Document(s)",
         use_container_width=True,
-        disabled=not uploaded_files or not api_key_input,
+        disabled=not uploaded_files,
         type="primary",
     )
 
@@ -282,9 +266,10 @@ st.divider()
 # ============================================================
 
 if process_clicked and uploaded_files:
-    # Validate API key first
-    if not validate_api_key(api_key_input):
-        st.error("❌ Please enter a valid Google Gemini API key in the sidebar.")
+    # Validate API key from environment
+    gemini_key = os.getenv("GOOGLE_API_KEY", "").strip()
+    if not validate_api_key(gemini_key):
+        st.error("❌ `GOOGLE_API_KEY` is missing or invalid in your environment variables.")
         st.stop()
 
     # Validate all files
